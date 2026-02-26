@@ -1,0 +1,23 @@
+name: Scrape Table Sums
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+
+      - name: 23f1002691@ds.study.iitm.ac.in - Install and Run Playwright
+        run: |
+          npm install playwright
+          npx playwright install chromium
+          node scrape.js
